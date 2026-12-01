@@ -112,34 +112,8 @@
   opacity: 1;
 }
 
-.leetcode-problem-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-  margin: 1rem 0;
-}
-
-.leetcode-problem-toolbar button {
-  cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background: #fff;
-  border-radius: 8px;
-  padding: 0.35rem 0.7rem;
-  color: var(--text);
-}
-
-.leetcode-problem-toolbar .status {
-  margin-left: auto;
-  font-size: 0.9rem;
-  opacity: 0.8;
-  color: var(--text);
-}
-
-.leetcode-problem-toolbar.is-solved .status,
-[data-leetcode-problem].is-solved .status {
-  color: #11819b;
-  opacity: 1;
+.leetcode-embed iframe {
+  border: 0;
 }
 
 html[data-mode="dark"] .leetcode-group-card,
@@ -172,11 +146,4 @@ html[data-theme="dark"] .leetcode-problem-list li {
 html[data-mode="dark"] .leetcode-diff,
 html[data-theme="dark"] .leetcode-diff {
   background: rgba(255, 255, 255, 0.08);
-}
-
-html[data-mode="dark"] .leetcode-problem-toolbar button,
-html[data-theme="dark"] .leetcode-problem-toolbar button {
-  background: transparent;
-  color: inherit;
-  border-color: rgba(255, 255, 255, 0.2);
 }

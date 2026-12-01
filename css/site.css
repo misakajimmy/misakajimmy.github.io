@@ -71,24 +71,54 @@ html[data-theme="dark"] .button_grid .button + .button:hover {
   border-color: rgba(255, 255, 255, 0.38);
 }
 
-/* Sidebar collapse — small chevron sitting on the divider, vertically centered */
+/* Sidebar collapse — plain chevron on the divider; hover scales, click spins */
 .aside_collapse_toggle {
   display: none;
 }
 
 @media screen and (min-width: 42rem) {
+  /* Width/opacity driven by Motion spring (static/js/sidebar-spring.js). */
   .docs-layout .grid-auto {
-    grid-template-columns: minmax(12rem, 2fr) 0px minmax(0, 5fr) !important;
-    column-gap: 1.25rem !important;
+    grid-template-columns: auto auto minmax(0, 1fr) !important;
+    column-gap: 0.75rem !important;
     align-items: start;
   }
 
-  .docs-layout .grid-auto.sidebar-collapsed {
-    grid-template-columns: 0px minmax(0, 1fr) !important;
+  .docs-layout .aside {
+    width: 14rem;
+    max-width: 14rem;
+    min-width: 0;
+    overflow-x: hidden !important;
+    will-change: width, opacity;
   }
 
+  /* Keep aside in layout so Motion can spring the width; theme used display:none. */
+  .docs-layout .aside.collapsed,
   .docs-layout .grid-auto.sidebar-collapsed .aside {
-    display: none;
+    display: block !important;
+    pointer-events: none;
+    border: none;
+  }
+
+  /* Fallback only when Motion did not boot */
+  html:not(.has-motion-sidebar) .docs-layout .aside.collapsed,
+  html:not(.has-motion-sidebar) .docs-layout .grid-auto.sidebar-collapsed .aside {
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+
+  .aside_collapse_toggle,
+  .aside_collapse_toggle:hover,
+  .aside_collapse_toggle:focus-visible,
+  .aside_collapse_toggle:active,
+  .main.sidebar-collapsed .aside_collapse_toggle,
+  .docs-layout:has(.sidebar-collapsed) .aside_collapse_toggle {
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   .aside_collapse_toggle {
@@ -104,22 +134,25 @@ html[data-theme="dark"] .button_grid .button + .button:hover {
     padding: 0;
     border: none;
     border-radius: 0;
-    background: transparent;
     color: var(--text);
     opacity: 0.45;
     cursor: pointer;
     z-index: 30;
-    box-shadow: none;
     transform: translateY(-50%);
-    transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.2s ease;
   }
 
   .aside_collapse_toggle:hover,
   .aside_collapse_toggle:focus-visible {
     opacity: 1;
-    color: #11819b;
     outline: none;
-    transform: translateY(-50%) translateX(-2px);
+  }
+
+  .aside_collapse_toggle svg,
+  .aside_collapse_toggle:hover svg,
+  .aside_collapse_toggle:focus-visible svg,
+  .main.sidebar-collapsed .aside_collapse_toggle svg {
+    fill: currentColor !important;
   }
 
   .aside_collapse_chevron {
@@ -128,14 +161,6 @@ html[data-theme="dark"] .button_grid .button + .button:hover {
     fill: currentColor;
     display: block;
     transform-origin: 50% 50%;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    animation: aside-chevron-nudge 2.4s ease-in-out infinite;
-  }
-
-  .aside_collapse_toggle:hover .aside_collapse_chevron,
-  .aside_collapse_toggle:focus-visible .aside_collapse_chevron {
-    animation: none;
-    transform: scale(1.12);
   }
 
   .main.sidebar-collapsed .aside_collapse_toggle,
@@ -143,54 +168,12 @@ html[data-theme="dark"] .button_grid .button + .button:hover {
     margin-left: 0.15rem;
     opacity: 0.7;
   }
-
-  .main.sidebar-collapsed .aside_collapse_toggle:hover,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_toggle:hover,
-  .main.sidebar-collapsed .aside_collapse_toggle:focus-visible,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_toggle:focus-visible {
-    transform: translateY(-50%) translateX(2px);
-  }
-
-  .main.sidebar-collapsed .aside_collapse_chevron,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_chevron {
-    transform: rotate(180deg);
-    animation: aside-chevron-nudge-flip 2.4s ease-in-out infinite;
-  }
-
-  .main.sidebar-collapsed .aside_collapse_toggle:hover .aside_collapse_chevron,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_toggle:hover .aside_collapse_chevron,
-  .main.sidebar-collapsed .aside_collapse_toggle:focus-visible .aside_collapse_chevron,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_toggle:focus-visible .aside_collapse_chevron {
-    animation: none;
-    transform: rotate(180deg) scale(1.12);
-  }
-}
-
-@keyframes aside-chevron-nudge {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-3px);
-  }
-}
-
-@keyframes aside-chevron-nudge-flip {
-  0%,
-  100% {
-    transform: rotate(180deg) translateX(0);
-  }
-  50% {
-    transform: rotate(180deg) translateX(-3px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aside_collapse_chevron,
-  .main.sidebar-collapsed .aside_collapse_chevron,
-  .docs-layout:has(.sidebar-collapsed) .aside_collapse_chevron {
-    animation: none !important;
+  .docs-layout .aside,
+  .aside_collapse_chevron {
+    transition: none !important;
   }
 }
 
