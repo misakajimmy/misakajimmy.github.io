@@ -24,7 +24,10 @@
       document.querySelector(".docs-layout .main") ||
       document.querySelector(".docs-layout main.content");
     const toggle = document.querySelector(".aside_collapse_toggle");
-    if (!aside || !grid || !toggle) return;
+    if (!aside || !grid || !toggle) {
+      document.documentElement.classList.remove("has-motion-sidebar");
+      return;
+    }
 
     document.documentElement.classList.add("has-motion-sidebar");
 
@@ -121,10 +124,19 @@
     );
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bind, { once: true });
-  } else {
-    // Theme may attach on load; wait a tick so we replace its handler.
-    window.addEventListener("load", () => requestAnimationFrame(bind), { once: true });
+  function bindSoon() {
+    requestAnimationFrame(() => {
+      bind();
+      // Soft-nav DOM can settle a frame later (toc/collapse controls).
+      window.setTimeout(bind, 40);
+    });
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindSoon, { once: true });
+  } else {
+    window.addEventListener("load", bindSoon, { once: true });
+  }
+
+  document.addEventListener("blog:navigated", bindSoon);
 })();
