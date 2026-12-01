@@ -254,3 +254,149 @@ ul.docs-index-tree a:hover {
 .docs-index-node:last-child::before {
   bottom: 0.9em;
 }
+
+/* Page transition loader — must sit above theme .nav_header (z-index: 999999) */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  pointer-events: none;
+  background: #0a0d10;
+  opacity: 0;
+}
+
+/* Tiny off-focus surface keeps shaders/pipelines warm between navigations */
+.page-loader.is-warming:not(.is-visible) {
+  display: block;
+  inset: auto;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  height: 180px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-loader.is-visible,
+html.is-page-loading .page-loader {
+  display: block !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 1;
+  visibility: visible !important;
+}
+
+/* During fade-out: fullscreen shell, opacity owned by JS (no opacity:1 lock). */
+html.is-page-revealing .page-loader.is-visible {
+  display: block !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  visibility: visible !important;
+}
+
+.page-loader[hidden]:not(.is-warming):not(.is-visible) {
+  display: none !important;
+}
+
+html.is-page-loading body > :not(.page-loader) {
+  visibility: hidden !important;
+}
+
+html.is-page-loading .page-loader,
+html.is-page-loading .page-loader * {
+  visibility: visible !important;
+}
+
+.page-loader__stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0a0d10;
+}
+
+.page-loader__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0;
+  opacity: 0;
+}
+
+.page-loader.is-visible .page-loader__canvas,
+html.is-page-loading .page-loader__canvas,
+html.is-page-revealing .page-loader__canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.page-loader__canvas.is-ready,
+.page-loader.has-vgpu .page-loader__canvas {
+  opacity: 1;
+}
+
+.page-loader__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.page-loader__bar-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  background: #11819b;
+  will-change: transform;
+}
+
+.page-loader__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border-radius: 50%;
+  border: 2px solid rgba(17, 129, 155, 0.22);
+  border-top-color: #11819b;
+  opacity: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.page-loader__spinner.is-active {
+  opacity: 1;
+}
+
+.page-loader.has-vgpu .page-loader__spinner {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__spinner,
+  .page-loader__stage,
+  .page-loader.is-warming:not(.is-visible) {
+    display: none !important;
+  }
+
+  .page-loader.is-visible {
+    background: var(--bg, #f7f7f8);
+  }
+}
