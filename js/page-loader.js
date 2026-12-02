@@ -11,6 +11,10 @@
   const FADE_OUT_MS = REDUCED ? 0.12 : 0.65;
   const MIN_SHOW_MS = REDUCED ? 180 : 750;
 
+  function canUseVgpu() {
+    return !REDUCED && Boolean(window.PageLoaderVGPU?.supported) && Boolean(canvas);
+  }
+
   const bar = document.querySelector(".page-loader__bar-fill");
   const overlay = document.querySelector(".page-loader");
   const spinner = document.querySelector(".page-loader__spinner");
@@ -22,6 +26,9 @@
   let spinnerAnim = null;
   let vgpuController = null;
   let vgpuWarmup = null;
+  let scrollLocked = false;
+  let prevHtmlOverflow = "";
+  let prevBodyOverflow = "";
 
   function covering() {
     return (
@@ -71,7 +78,33 @@
     spinner?.classList.remove("is-active");
   }
 
+  function lockScroll() {
+    if (scrollLocked) return;
+    scrollLocked = true;
+    prevHtmlOverflow = document.documentElement.style.overflow;
+    prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("is-page-scroll-locked");
+  }
+
+  function unlockScroll() {
+    if (!scrollLocked) return;
+    scrollLocked = false;
+    document.documentElement.style.overflow = prevHtmlOverflow;
+    document.body.style.overflow = prevBodyOverflow;
+    document.documentElement.classList.remove("is-page-scroll-locked");
+  }
+
   function enterWarmingShell() {
+    if (!canUseVgpu()) {
+      if (!covering()) {
+        overlay.hidden = true;
+        overlay.classList.remove("is-warming", "is-visible");
+        overlay.setAttribute("aria-hidden", "true");
+      }
+      return;
+    }
     if (covering()) {
       overlay.hidden = false;
       return;
@@ -79,33 +112,59 @@
     overlay.hidden = false;
     overlay.classList.add("is-warming");
     overlay.classList.remove("is-visible");
-    overlay.style.opacity = "";
+    overlay.style.opacity = "0";
     overlay.style.background = "";
     overlay.setAttribute("aria-hidden", "true");
+    syncCanvasSurface();
+  }
+
+  function viewportSize() {
+    const stage = overlay.querySelector(".page-loader__stage");
+    const vv = window.visualViewport;
+    const w = Math.max(
+      1,
+      Math.round(stage?.clientWidth || vv?.width || window.innerWidth || 1)
+    );
+    const h = Math.max(
+      1,
+      Math.round(stage?.clientHeight || vv?.height || window.innerHeight || 1)
+    );
+    return { w, h };
   }
 
   function syncCanvasSurface() {
     if (!canvas) return;
+    // Measure after fullscreen layout — warming shell is 320×180 and must not
+    // be CSS-stretched into a portrait viewport (that looks vertically squashed).
+    void overlay.offsetWidth;
+    const { w, h } = viewportSize();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const bw = Math.round(w * dpr);
+    const bh = Math.round(h * dpr);
+
     canvas.style.position = "absolute";
-    canvas.style.inset = "0";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
+    canvas.style.inset = "auto";
+    canvas.style.left = "0";
+    canvas.style.top = "0";
+    canvas.style.right = "auto";
+    canvas.style.bottom = "auto";
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
     canvas.style.maxWidth = "none";
     canvas.style.maxHeight = "none";
     canvas.style.display = "block";
     canvas.style.margin = "0";
-    const stage = overlay.querySelector(".page-loader__stage");
-    const w = Math.max(1, Math.round(stage?.clientWidth || window.innerWidth));
-    const h = Math.max(1, Math.round(stage?.clientHeight || window.innerHeight));
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
     void overlay.offsetWidth;
     window.dispatchEvent(new Event("resize"));
   }
 
   async function ensureVgpuWarm() {
-    if (REDUCED || !VGPU?.supported || !canvas) return null;
+    if (!canUseVgpu() || !VGPU) return null;
     if (vgpuController?.isReady) return vgpuController;
     if (vgpuWarmup) return vgpuWarmup;
 
@@ -113,6 +172,7 @@
     else {
       overlay.hidden = false;
       overlay.classList.remove("is-warming");
+      syncCanvasSurface();
     }
 
     vgpuWarmup = (async () => {
@@ -147,6 +207,7 @@
     overlay.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("is-page-loading");
     document.documentElement.classList.remove("is-page-revealing");
+    lockScroll();
     syncCanvasSurface();
 
     if (resetBar) {
@@ -163,6 +224,8 @@
   async function fadeOverlayIn({ resetBar = true } = {}) {
     armOverlayShell({ resetBar });
     overlay.style.opacity = "0";
+    await nextFrame();
+    syncCanvasSurface();
     await nextFrame();
 
     if (REDUCED) {
@@ -218,23 +281,79 @@
     stopCssSpinner();
     overlay.style.opacity = "0";
     overlay.classList.remove("is-visible");
-    overlay.classList.add("is-warming");
+    if (canUseVgpu()) {
+      overlay.classList.add("is-warming");
+      syncCanvasSurface();
+    } else {
+      overlay.classList.remove("is-warming");
+      overlay.hidden = true;
+    }
     overlay.setAttribute("aria-hidden", "true");
     if (stage) stage.style.background = "";
     overlay.style.background = "";
     bar.style.transform = "scaleX(0)";
     document.documentElement.classList.remove("is-page-revealing");
+    unlockScroll();
+  }
+
+  function isPureGlobalAssignments(code) {
+    const body = String(code || "")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/(^|[^:])\/\/.*$/gm, "$1")
+      .trim();
+    if (!body) return false;
+    // Theme i18n: only top-level const/let/var assignments, no functions.
+    if (/\bfunction\b|\bclass\b|=>/.test(body)) return false;
+    return /^(?:const|let|var)\s+[\w$]+\s*=/.test(body);
+  }
+
+  function applyGlobalAssignments(code) {
+    const re = /^(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([^;]+);?/gm;
+    let match;
+    while ((match = re.exec(code))) {
+      try {
+        // eslint-disable-next-line no-new-func
+        window[match[1]] = Function(`"use strict"; return (${match[2]});`)();
+      } catch (_) {
+        /* ignore bad RHS */
+      }
+    }
   }
 
   function runScripts(root) {
     const scripts = [...root.querySelectorAll("script")];
     for (const old of scripts) {
+      const type = (old.getAttribute("type") || "").trim().toLowerCase();
+      if (
+        type === "application/ld+json" ||
+        type === "application/json" ||
+        type === "importmap"
+      ) {
+        continue;
+      }
+
+      const isModule = type === "module" || type.endsWith("module");
+      const code = old.textContent || "";
+
+      // i18n globals already declared on first paint — never redeclare const/let.
+      if (!old.src && !isModule && isPureGlobalAssignments(code)) {
+        applyGlobalAssignments(code);
+        old.remove();
+        continue;
+      }
+
       const script = document.createElement("script");
       for (const attr of old.attributes) {
         script.setAttribute(attr.name, attr.value);
       }
-      if (old.textContent) script.textContent = old.textContent;
-      old.replaceWith(script);
+      if (code) script.textContent = code;
+
+      try {
+        old.replaceWith(script);
+      } catch (err) {
+        console.warn("[page-loader] script re-exec failed", err);
+        old.remove();
+      }
     }
   }
 
@@ -359,14 +478,19 @@
     });
   }
 
-  function rewriteDevAbsoluteLinks(root) {
+  function normalizeSameSiteLinks(root, pageUrl) {
+    // Resolve hrefs against the page they were authored for (fetched URL), then
+    // store root-relative paths. Prevents `docs/foo` on /docs/bar/ becoming
+    // /docs/bar/docs/foo after soft-nav.
+    const base = new URL(pageUrl, window.location.href);
     root.querySelectorAll("a[href]").forEach((anchor) => {
       const raw = anchor.getAttribute("href");
-      if (!raw || raw.startsWith("#") || raw.startsWith("/")) return;
+      if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) {
+        return;
+      }
       try {
-        const url = new URL(raw, window.location.href);
-        if (!localDevHost(url.hostname)) return;
-        if (url.port && url.port !== window.location.port) return;
+        const url = new URL(raw, base);
+        if (!sameSiteUrl(url)) return;
         anchor.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
       } catch (_) {
         /* ignore bad href */
@@ -463,12 +587,20 @@
 
       applyDocumentMeta(doc);
       syncStylesheets(doc);
-      rewriteDevAbsoluteLinks(nextRoot);
-      currentRoot.replaceWith(nextRoot);
-      runScripts(nextRoot);
-      rehydrateTheme();
-
       const canonical = canonicalizeUrl(url);
+      normalizeSameSiteLinks(nextRoot, canonical);
+      currentRoot.replaceWith(nextRoot);
+      try {
+        runScripts(nextRoot);
+      } catch (scriptErr) {
+        console.warn("[page-loader] runScripts failed", scriptErr);
+      }
+      try {
+        rehydrateTheme();
+      } catch (themeErr) {
+        console.warn("[page-loader] rehydrateTheme failed", themeErr);
+      }
+
       if (push) history.pushState({ softNav: true }, "", canonical);
       window.scrollTo(0, 0);
       document.dispatchEvent(
@@ -498,6 +630,7 @@
       await fadeOverlayAway();
     } catch (err) {
       if (crawl) window.clearInterval(crawl);
+      unlockScroll();
       console.warn("[page-loader] soft-nav failed, hard navigating", err);
       sessionStorage.setItem(FLAG, "1");
       window.location.href = url;
@@ -568,8 +701,9 @@
     }
 
     document.documentElement.classList.remove("is-page-loading", "is-page-revealing");
+    unlockScroll();
     const root = document.querySelector("#page-root");
-    if (root) rewriteDevAbsoluteLinks(root);
+    if (root) normalizeSameSiteLinks(root, window.location.href);
     ensureVgpuWarm()?.catch(() => {});
   }
 
@@ -594,10 +728,15 @@
       if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = event.target.closest?.("a[href]");
-      if (!sameOriginNav(anchor) || navLock) return;
+      if (!sameOriginNav(anchor)) return;
 
+      // Always cancel the native navigation for same-origin hops. If a soft-nav
+      // is already running, ignore the click instead of falling through to a
+      // full reload (which previously happened when navLock short-circuited).
       event.preventDefault();
       event.stopPropagation();
+      if (navLock) return;
+
       navLock = true;
       const href = canonicalizeUrl(anchor.href);
       softNavigate(href, { push: true }).catch((err) => {
@@ -623,6 +762,7 @@
       stopCssSpinner();
       document.documentElement.classList.remove("is-page-loading", "is-page-revealing");
       overlay.classList.remove("is-visible");
+      unlockScroll();
       enterWarmingShell();
       navLock = false;
     }

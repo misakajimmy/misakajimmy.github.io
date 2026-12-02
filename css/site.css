@@ -34,15 +34,33 @@
     filter 0.18s var(--ease);
 }
 
-.button_grid .button:hover {
-  opacity: 1;
-  transform: translateY(-1px);
-  filter: brightness(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .button_grid .button:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
 }
 
 .button_grid .button:active {
   transform: translateY(0);
   filter: none;
+}
+
+@media screen and (max-width: 556px) {
+  .button_grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .button_grid .button {
+    width: 100%;
+  }
+}
+
+footer {
+  min-height: 0 !important;
 }
 
 /* First CTA stays solid theme accent; siblings become quiet outlines. */
@@ -53,9 +71,11 @@
   filter: none;
 }
 
-.button_grid .button + .button:hover {
-  background-color: rgba(20, 16, 16, 0.04);
-  border-color: rgba(20, 16, 16, 0.28);
+@media (hover: hover) and (pointer: fine) {
+  .button_grid .button + .button:hover {
+    background-color: rgba(20, 16, 16, 0.04);
+    border-color: rgba(20, 16, 16, 0.28);
+  }
 }
 
 html[data-mode="dark"] .button_grid .button + .button,
@@ -65,10 +85,12 @@ html[data-theme="dark"] .button_grid .button + .button {
   border-color: rgba(255, 255, 255, 0.22);
 }
 
-html[data-mode="dark"] .button_grid .button + .button:hover,
-html[data-theme="dark"] .button_grid .button + .button:hover {
-  background-color: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.38);
+@media (hover: hover) and (pointer: fine) {
+  html[data-mode="dark"] .button_grid .button + .button:hover,
+  html[data-theme="dark"] .button_grid .button + .button:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.38);
+  }
 }
 
 /* Sidebar collapse — plain chevron on the divider; hover scales, click spins */
@@ -265,17 +287,23 @@ ul.docs-index-tree a:hover {
   opacity: 0;
 }
 
-/* Tiny off-focus surface keeps shaders/pipelines warm between navigations */
+/*
+  Warm at full viewport (opacity 0) so the GPU buffer aspect matches the
+  phone/desktop stage. A 320×180 corner buffer stretched to portrait looks warped.
+*/
 .page-loader.is-warming:not(.is-visible) {
   display: block;
-  inset: auto;
-  right: 0;
-  bottom: 0;
-  width: 320px;
-  height: 180px;
+  inset: 0;
+  width: auto;
+  height: auto;
   opacity: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+html.is-page-scroll-locked,
+html.is-page-scroll-locked body {
+  overflow: hidden !important;
 }
 
 .page-loader.is-visible,
@@ -321,10 +349,10 @@ html.is-page-loading .page-loader * {
 
 .page-loader__canvas {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  /* Pixel size is set by JS to match the buffer; avoid CSS stretch. */
   max-width: none !important;
   max-height: none !important;
   margin: 0;
@@ -335,9 +363,8 @@ html.is-page-loading .page-loader * {
 html.is-page-loading .page-loader__canvas,
 html.is-page-revealing .page-loader__canvas {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
   max-width: none !important;
   max-height: none !important;
 }
@@ -352,18 +379,58 @@ html.is-page-revealing .page-loader__canvas {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 2.5px;
   overflow: hidden;
   z-index: 2;
 }
 
 .page-loader__bar-fill {
+  position: relative;
   height: 100%;
   width: 100%;
   transform: scaleX(0);
   transform-origin: 0% 50%;
-  background: #11819b;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #ff4d6d 0%,
+    #ff9f1c 18%,
+    #ffd60a 36%,
+    #80ed99 54%,
+    #4cc9f0 72%,
+    #7b2cbf 90%,
+    #ff4d6d 100%
+  );
   will-change: transform;
+  box-shadow: 0 0 8px rgba(76, 201, 240, 0.35);
+}
+
+/* Narrow highlight that sweeps left → right across the filled bar. */
+.page-loader__bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: page-loader-bar-sheen 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes page-loader-bar-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
 }
 
 .page-loader__spinner {
@@ -394,6 +461,16 @@ html.is-page-revealing .page-loader__canvas {
   .page-loader__stage,
   .page-loader.is-warming:not(.is-visible) {
     display: none !important;
+  }
+
+  .page-loader__bar-fill {
+    background: #11819b;
+    box-shadow: none;
+  }
+
+  .page-loader__bar-fill::after {
+    animation: none;
+    display: none;
   }
 
   .page-loader.is-visible {

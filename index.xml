@@ -486,12 +486,11 @@
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/add-two-numbers/"&gt;LeetCode 热题 100 · 两数相加&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-add-two-numbers-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -499,7 +498,26 @@
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-add-two-numbers-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function addTwoNumbers(l1, l2) {\n // TODO\n}\n";
  const tests = "import { addTwoNumbers } from './script';\n\ndescribe('addTwoNumbers', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof addTwoNumbers).toBe('function');\n });\n});\n";
@@ -538,12 +556,14 @@
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-add-two-numbers-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-add-two-numbers-3");
@@ -3423,12 +3443,11 @@ Monaco 再根据 token 类型映射到具体样式（由主题负责）。&lt;/p
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/longest-palindromic-substring/"&gt;LeetCode 热题 100 · 最长回文子串&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-longest-palindromic-substring-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -3436,7 +3455,26 @@ Monaco 再根据 token 类型映射到具体样式（由主题负责）。&lt;/p
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-longest-palindromic-substring-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function longestPalindrome(s) {\n // TODO\n}\n";
  const tests = "import { longestPalindrome } from './script';\n\ndescribe('longestPalindrome', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof longestPalindrome).toBe('function');\n });\n});\n";
@@ -3475,12 +3513,14 @@ Monaco 再根据 token 类型映射到具体样式（由主题负责）。&lt;/p
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-longest-palindromic-substring-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-longest-palindromic-substring-3");
@@ -8083,12 +8123,11 @@ Lumino 设计时主要盯的是这几类压力场景：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/container-with-most-water/"&gt;LeetCode 热题 100 · 盛最多水的容器&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-container-with-most-water-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -8096,7 +8135,26 @@ Lumino 设计时主要盯的是这几类压力场景：&lt;/p&gt;
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-container-with-most-water-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function maxArea(height) {\n // TODO\n}\n";
  const tests = "import { maxArea } from './script';\n\ndescribe('maxArea', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof maxArea).toBe('function');\n });\n});\n";
@@ -8135,12 +8193,14 @@ Lumino 设计时主要盯的是这几类压力场景：&lt;/p&gt;
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-container-with-most-water-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-container-with-most-water-3");
@@ -12049,12 +12109,11 @@ LSP 在这里可以扮演：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/letter-combinations-of-a-phone-number/"&gt;LeetCode 热题 100 · 电话号码的字母组合&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-letter-combinations-of-a-phone-number-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -12062,7 +12121,26 @@ LSP 在这里可以扮演：&lt;/p&gt;
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-letter-combinations-of-a-phone-number-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function letterCombinations(digits) {\n // TODO\n}\n";
  const tests = "import { letterCombinations } from './script';\n\ndescribe('letterCombinations', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof letterCombinations).toBe('function');\n });\n});\n";
@@ -12101,12 +12179,14 @@ LSP 在这里可以扮演：&lt;/p&gt;
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-letter-combinations-of-a-phone-number-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-letter-combinations-of-a-phone-number-3");
@@ -12637,12 +12717,11 @@ AI 能力则不同：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/remove-nth-node-from-end-of-list/"&gt;LeetCode 热题 100 · 删除链表的倒数第 N 个结点&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-remove-nth-node-from-end-of-list-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -12650,7 +12729,26 @@ AI 能力则不同：&lt;/p&gt;
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-remove-nth-node-from-end-of-list-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function removeNthFromEnd(head, n) {\n // TODO\n}\n";
  const tests = "import { removeNthFromEnd } from './script';\n\ndescribe('removeNthFromEnd', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof removeNthFromEnd).toBe('function');\n });\n});\n";
@@ -12689,12 +12787,14 @@ AI 能力则不同：&lt;/p&gt;
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-remove-nth-node-from-end-of-list-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-remove-nth-node-from-end-of-list-3");
@@ -12919,12 +13019,11 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/valid-parentheses/"&gt;LeetCode 热题 100 · 有效的括号&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-valid-parentheses-1"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -12932,7 +13031,26 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-valid-parentheses-1");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function isValid(s) {\n // TODO\n}\n";
  const tests = "import { isValid } from './script';\n\ndescribe('isValid', () =\u003e {\n test('example 1', () =\u003e {\n expect(isValid('()')).toBe(true);\n });\n\n test('example 2', () =\u003e {\n expect(isValid('()[]{}')).toBe(true);\n });\n\n test('example 3', () =\u003e {\n expect(isValid('(]')).toBe(false);\n });\n\n test('hidden: nested', () =\u003e {\n expect(isValid('{[()]}')).toBe(true);\n });\n\n test('hidden: wrong order', () =\u003e {\n expect(isValid('([)]')).toBe(false);\n });\n\n test('hidden: only open', () =\u003e {\n expect(isValid('(((')).toBe(false);\n });\n});\n";
@@ -12971,12 +13089,14 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-valid-parentheses-1", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-valid-parentheses-1");
@@ -13230,12 +13350,11 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/merge-two-sorted-lists/"&gt;LeetCode 热题 100 · 合并两个有序链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-merge-two-sorted-lists-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -13243,7 +13362,26 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-merge-two-sorted-lists-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function mergeTwoLists(list1, list2) {\n // TODO\n}\n";
  const tests = "import { mergeTwoLists } from './script';\n\ndescribe('mergeTwoLists', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof mergeTwoLists).toBe('function');\n });\n});\n";
@@ -13282,12 +13420,14 @@ Node 里还有 &lt;strong&gt;&lt;code&gt;err.code&lt;/code&gt;&lt;/strong&gt;（
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-merge-two-sorted-lists-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-merge-two-sorted-lists-3");
@@ -13482,12 +13622,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/generate-parentheses/"&gt;LeetCode 热题 100 · 括号生成&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-generate-parentheses-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -13495,7 +13634,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-generate-parentheses-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function generateParenthesis(n) {\n // TODO\n}\n";
  const tests = "import { generateParenthesis } from './script';\n\ndescribe('generateParenthesis', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof generateParenthesis).toBe('function');\n });\n});\n";
@@ -13534,12 +13692,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-generate-parentheses-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-generate-parentheses-3");
@@ -13889,12 +14049,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/swap-nodes-in-pairs/"&gt;LeetCode 热题 100 · 两两交换链表中的节点&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-swap-nodes-in-pairs-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -13902,7 +14061,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-swap-nodes-in-pairs-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function swapPairs(head) {\n // TODO\n}\n";
  const tests = "import { swapPairs } from './script';\n\ndescribe('swapPairs', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof swapPairs).toBe('function');\n });\n});\n";
@@ -13941,12 +14119,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-swap-nodes-in-pairs-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-swap-nodes-in-pairs-3");
@@ -13977,12 +14157,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/reverse-nodes-in-k-group/"&gt;LeetCode 热题 100 · K 个一组翻转链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-reverse-nodes-in-k-group-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -13990,7 +14169,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-reverse-nodes-in-k-group-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function reverseKGroup(head, k) {\n // TODO\n}\n";
  const tests = "import { reverseKGroup } from './script';\n\ndescribe('reverseKGroup', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof reverseKGroup).toBe('function');\n });\n});\n";
@@ -14029,12 +14227,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-reverse-nodes-in-k-group-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-reverse-nodes-in-k-group-3");
@@ -14076,12 +14276,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/longest-valid-parentheses/"&gt;LeetCode 热题 100 · 最长有效括号&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-longest-valid-parentheses-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14089,7 +14288,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-longest-valid-parentheses-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function longestValidParentheses(s) {\n // TODO\n}\n";
  const tests = "import { longestValidParentheses } from './script';\n\ndescribe('longestValidParentheses', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof longestValidParentheses).toBe('function');\n });\n});\n";
@@ -14128,12 +14346,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-longest-valid-parentheses-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-longest-valid-parentheses-3");
@@ -14330,12 +14550,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/first-missing-positive/"&gt;LeetCode 热题 100 · 缺失的第一个正数&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-first-missing-positive-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14343,7 +14562,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-first-missing-positive-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function firstMissingPositive(nums) {\n // TODO\n}\n";
  const tests = "import { firstMissingPositive } from './script';\n\ndescribe('firstMissingPositive', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof firstMissingPositive).toBe('function');\n });\n});\n";
@@ -14382,12 +14620,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-first-missing-positive-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-first-missing-positive-3");
@@ -14450,12 +14690,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/trapping-rain-water/"&gt;LeetCode 热题 100 · 接雨水&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-trapping-rain-water-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14463,7 +14702,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-trapping-rain-water-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function trap(height) {\n // TODO\n}\n";
  const tests = "import { trap } from './script';\n\ndescribe('trap', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof trap).toBe('function');\n });\n});\n";
@@ -14502,12 +14760,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-trapping-rain-water-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-trapping-rain-water-3");
@@ -14556,12 +14816,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/permutations/"&gt;LeetCode 热题 100 · 全排列&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-permutations-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14569,7 +14828,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-permutations-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function permute(nums) {\n // TODO\n}\n";
  const tests = "import { permute } from './script';\n\ndescribe('permute', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof permute).toBe('function');\n });\n});\n";
@@ -14608,12 +14886,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-permutations-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-permutations-3");
@@ -14641,12 +14921,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/rotate-image/"&gt;LeetCode 热题 100 · 旋转图像&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-rotate-image-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14654,7 +14933,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-rotate-image-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function rotate(matrix) {\n // TODO\n}\n";
  const tests = "import { rotate } from './script';\n\ndescribe('rotate', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof rotate).toBe('function');\n });\n});\n";
@@ -14693,12 +14991,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-rotate-image-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-rotate-image-3");
@@ -14752,12 +15052,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/n-queens/"&gt;LeetCode 热题 100 · N 皇后&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-n-queens-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14765,7 +15064,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-n-queens-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function solveNQueens(n) {\n // TODO\n}\n";
  const tests = "import { solveNQueens } from './script';\n\ndescribe('solveNQueens', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof solveNQueens).toBe('function');\n });\n});\n";
@@ -14804,12 +15122,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-n-queens-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-n-queens-3");
@@ -14842,12 +15162,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/maximum-subarray/"&gt;LeetCode 热题 100 · 最大子数组和&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-maximum-subarray-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14855,7 +15174,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-maximum-subarray-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function maxSubArray(nums) {\n // TODO\n}\n";
  const tests = "import { maxSubArray } from './script';\n\ndescribe('maxSubArray', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof maxSubArray).toBe('function');\n });\n});\n";
@@ -14894,12 +15232,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-maximum-subarray-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-maximum-subarray-3");
@@ -14928,12 +15268,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/spiral-matrix/"&gt;LeetCode 热题 100 · 螺旋矩阵&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-spiral-matrix-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -14941,7 +15280,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-spiral-matrix-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function spiralOrder(matrix) {\n // TODO\n}\n";
  const tests = "import { spiralOrder } from './script';\n\ndescribe('spiralOrder', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof spiralOrder).toBe('function');\n });\n});\n";
@@ -14980,12 +15338,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-spiral-matrix-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-spiral-matrix-3");
@@ -15013,12 +15373,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/jump-game/"&gt;LeetCode 热题 100 · 跳跃游戏&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-jump-game-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15026,7 +15385,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-jump-game-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function canJump(nums) {\n // TODO\n}\n";
  const tests = "import { canJump } from './script';\n\ndescribe('canJump', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof canJump).toBe('function');\n });\n});\n";
@@ -15065,12 +15443,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-jump-game-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-jump-game-3");
@@ -15152,12 +15532,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/minimum-path-sum/"&gt;LeetCode 热题 100 · 最小路径和&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-minimum-path-sum-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15165,7 +15544,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-minimum-path-sum-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function minPathSum(grid) {\n // TODO\n}\n";
  const tests = "import { minPathSum } from './script';\n\ndescribe('minPathSum', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof minPathSum).toBe('function');\n });\n});\n";
@@ -15204,12 +15602,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-minimum-path-sum-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-minimum-path-sum-3");
@@ -15240,12 +15640,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/climbing-stairs/"&gt;LeetCode 热题 100 · 爬楼梯&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-climbing-stairs-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15253,7 +15652,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-climbing-stairs-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function climbStairs(n) {\n // TODO\n}\n";
  const tests = "import { climbStairs } from './script';\n\ndescribe('climbStairs', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof climbStairs).toBe('function');\n });\n});\n";
@@ -15292,12 +15710,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-climbing-stairs-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-climbing-stairs-3");
@@ -15464,12 +15884,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/subsets/"&gt;LeetCode 热题 100 · 子集&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-subsets-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15477,7 +15896,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-subsets-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function subsets(nums) {\n // TODO\n}\n";
  const tests = "import { subsets } from './script';\n\ndescribe('subsets', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof subsets).toBe('function');\n });\n});\n";
@@ -15516,12 +15954,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-subsets-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-subsets-3");
@@ -15575,12 +16015,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/largest-rectangle-in-histogram/"&gt;LeetCode 热题 100 · 柱状图中最大的矩形&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-largest-rectangle-in-histogram-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15588,7 +16027,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-largest-rectangle-in-histogram-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function largestRectangleArea(heights) {\n // TODO\n}\n";
  const tests = "import { largestRectangleArea } from './script';\n\ndescribe('largestRectangleArea', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof largestRectangleArea).toBe('function');\n });\n});\n";
@@ -15627,12 +16085,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-largest-rectangle-in-histogram-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-largest-rectangle-in-histogram-3");
@@ -15663,12 +16123,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/binary-tree-inorder-traversal/"&gt;LeetCode 热题 100 · 二叉树的中序遍历&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-binary-tree-inorder-traversal-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15676,7 +16135,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-binary-tree-inorder-traversal-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function inorderTraversal(root) {\n // TODO\n}\n";
  const tests = "import { inorderTraversal } from './script';\n\ndescribe('inorderTraversal', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof inorderTraversal).toBe('function');\n });\n});\n";
@@ -15715,12 +16193,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-binary-tree-inorder-traversal-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-binary-tree-inorder-traversal-3");
@@ -15753,12 +16233,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/validate-binary-search-tree/"&gt;LeetCode 热题 100 · 验证二叉搜索树&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-validate-binary-search-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15766,7 +16245,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-validate-binary-search-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function isValidBST(root) {\n // TODO\n}\n";
  const tests = "import { isValidBST } from './script';\n\ndescribe('isValidBST', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof isValidBST).toBe('function');\n });\n});\n";
@@ -15805,12 +16303,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-validate-binary-search-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-validate-binary-search-tree-3");
@@ -15837,12 +16337,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/symmetric-tree/"&gt;LeetCode 热题 100 · 对称二叉树&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-symmetric-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15850,7 +16349,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-symmetric-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function isSymmetric(root) {\n // TODO\n}\n";
  const tests = "import { isSymmetric } from './script';\n\ndescribe('isSymmetric', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof isSymmetric).toBe('function');\n });\n});\n";
@@ -15889,12 +16407,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-symmetric-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-symmetric-tree-3");
@@ -15923,12 +16443,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/binary-tree-level-order-traversal/"&gt;LeetCode 热题 100 · 二叉树的层序遍历&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-binary-tree-level-order-traversal-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -15936,7 +16455,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-binary-tree-level-order-traversal-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function levelOrder(root) {\n // TODO\n}\n";
  const tests = "import { levelOrder } from './script';\n\ndescribe('levelOrder', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof levelOrder).toBe('function');\n });\n});\n";
@@ -15975,12 +16513,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-binary-tree-level-order-traversal-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-binary-tree-level-order-traversal-3");
@@ -16007,12 +16547,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/maximum-depth-of-binary-tree/"&gt;LeetCode 热题 100 · 二叉树的最大深度&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-maximum-depth-of-binary-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16020,7 +16559,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-maximum-depth-of-binary-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function maxDepth(root) {\n // TODO\n}\n";
  const tests = "import { maxDepth } from './script';\n\ndescribe('maxDepth', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof maxDepth).toBe('function');\n });\n});\n";
@@ -16059,12 +16617,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-maximum-depth-of-binary-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-maximum-depth-of-binary-tree-3");
@@ -16120,12 +16680,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree/"&gt;LeetCode 热题 100 · 将有序数组转换为二叉搜索树&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-convert-sorted-array-to-binary-search-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16133,7 +16692,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-convert-sorted-array-to-binary-search-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function sortedArrayToBST(nums) {\n // TODO\n}\n";
  const tests = "import { sortedArrayToBST } from './script';\n\ndescribe('sortedArrayToBST', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof sortedArrayToBST).toBe('function');\n });\n});\n";
@@ -16172,12 +16750,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-convert-sorted-array-to-binary-search-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-convert-sorted-array-to-binary-search-tree-3");
@@ -16212,12 +16792,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/"&gt;LeetCode 热题 100 · 二叉树展开为链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-flatten-binary-tree-to-linked-list-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16225,7 +16804,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-flatten-binary-tree-to-linked-list-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function flatten(root) {\n // TODO\n}\n";
  const tests = "import { flatten } from './script';\n\ndescribe('flatten', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof flatten).toBe('function');\n });\n});\n";
@@ -16264,12 +16862,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-flatten-binary-tree-to-linked-list-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-flatten-binary-tree-to-linked-list-3");
@@ -16294,12 +16894,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/pascals-triangle/"&gt;LeetCode 热题 100 · 杨辉三角&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-pascals-triangle-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16307,7 +16906,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-pascals-triangle-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function generate(numRows) {\n // TODO\n}\n";
  const tests = "import { generate } from './script';\n\ndescribe('generate', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof generate).toBe('function');\n });\n});\n";
@@ -16346,12 +16964,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-pascals-triangle-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-pascals-triangle-3");
@@ -16381,12 +17001,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/"&gt;LeetCode 热题 100 · 买卖股票的最佳时机&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-best-time-to-buy-and-sell-stock-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16394,7 +17013,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-best-time-to-buy-and-sell-stock-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function maxProfit(prices) {\n // TODO\n}\n";
  const tests = "import { maxProfit } from './script';\n\ndescribe('maxProfit', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof maxProfit).toBe('function');\n });\n});\n";
@@ -16433,12 +17071,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-best-time-to-buy-and-sell-stock-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-best-time-to-buy-and-sell-stock-3");
@@ -16490,12 +17130,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/longest-consecutive-sequence/"&gt;LeetCode 热题 100 · 最长连续序列&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-longest-consecutive-sequence-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16503,7 +17142,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-longest-consecutive-sequence-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function longestConsecutive(nums) {\n // TODO\n}\n";
  const tests = "import { longestConsecutive } from './script';\n\ndescribe('longestConsecutive', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof longestConsecutive).toBe('function');\n });\n});\n";
@@ -16542,12 +17200,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-longest-consecutive-sequence-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-longest-consecutive-sequence-3");
@@ -16572,12 +17232,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/palindrome-partitioning/"&gt;LeetCode 热题 100 · 分割回文串&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-palindrome-partitioning-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16585,7 +17244,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-palindrome-partitioning-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function partition(s) {\n // TODO\n}\n";
  const tests = "import { partition } from './script';\n\ndescribe('partition', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof partition).toBe('function');\n });\n});\n";
@@ -16624,12 +17302,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-palindrome-partitioning-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-palindrome-partitioning-3");
@@ -16658,12 +17338,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/single-number/"&gt;LeetCode 热题 100 · 只出现一次的数字&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-single-number-1"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16671,7 +17350,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-single-number-1");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function singleNumber(nums) {\n // TODO\n}\n";
  const tests = "import { singleNumber } from './script';\n\ndescribe('singleNumber', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof singleNumber).toBe('function');\n });\n});\n";
@@ -16710,12 +17408,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-single-number-1", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-single-number-1");
@@ -16866,12 +17566,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/sort-list/"&gt;LeetCode 热题 100 · 排序链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-sort-list-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16879,7 +17578,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-sort-list-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function sortList(head) {\n // TODO\n}\n";
  const tests = "import { sortList } from './script';\n\ndescribe('sortList', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof sortList).toBe('function');\n });\n});\n";
@@ -16918,12 +17636,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-sort-list-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-sort-list-3");
@@ -16954,12 +17674,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/maximum-product-subarray/"&gt;LeetCode 热题 100 · 乘积最大子数组&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-maximum-product-subarray-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -16967,7 +17686,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-maximum-product-subarray-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function maxProduct(nums) {\n // TODO\n}\n";
  const tests = "import { maxProduct } from './script';\n\ndescribe('maxProduct', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof maxProduct).toBe('function');\n });\n});\n";
@@ -17006,12 +17744,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-maximum-product-subarray-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-maximum-product-subarray-3");
@@ -17119,12 +17859,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/majority-element/"&gt;LeetCode 热题 100 · 多数元素&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-majority-element-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17132,7 +17871,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-majority-element-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function majorityElement(nums) {\n // TODO\n}\n";
  const tests = "import { majorityElement } from './script';\n\ndescribe('majorityElement', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof majorityElement).toBe('function');\n });\n});\n";
@@ -17171,12 +17929,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-majority-element-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-majority-element-3");
@@ -17254,12 +18014,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/binary-tree-right-side-view/"&gt;LeetCode 热题 100 · 二叉树的右视图&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-binary-tree-right-side-view-1"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17267,7 +18026,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-binary-tree-right-side-view-1");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function rightSideView(root) {\n // TODO\n}\n";
  const tests = "import { rightSideView } from './script';\n\ndescribe('rightSideView', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof rightSideView).toBe('function');\n });\n});\n";
@@ -17306,12 +18084,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-binary-tree-right-side-view-1", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-binary-tree-right-side-view-1");
@@ -17352,12 +18132,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/number-of-islands/"&gt;LeetCode 热题 100 · 岛屿数量&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-number-of-islands-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17365,7 +18144,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-number-of-islands-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function numIslands(grid) {\n // TODO\n}\n";
  const tests = "import { numIslands } from './script';\n\ndescribe('numIslands', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof numIslands).toBe('function');\n });\n});\n";
@@ -17404,12 +18202,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-number-of-islands-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-number-of-islands-3");
@@ -17438,12 +18238,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/reverse-linked-list/"&gt;LeetCode 热题 100 · 反转链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-reverse-linked-list-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17451,7 +18250,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-reverse-linked-list-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function reverseList(head) {\n // TODO\n}\n";
  const tests = "import { reverseList } from './script';\nimport { createLinkedList, linkedListToArray } from 'leetcode-helpers';\n\ndescribe('reverseList', () =\u003e {\n test('example 1', () =\u003e {\n const head = createLinkedList([1, 2, 3, 4, 5]);\n expect(linkedListToArray(reverseList(head))).toEqual([5, 4, 3, 2, 1]);\n });\n\n test('example 2', () =\u003e {\n const head = createLinkedList([1, 2]);\n expect(linkedListToArray(reverseList(head))).toEqual([2, 1]);\n });\n\n test('empty list', () =\u003e {\n expect(reverseList(null)).toBeNull();\n });\n\n test('hidden: single node', () =\u003e {\n const head = createLinkedList([42]);\n expect(linkedListToArray(reverseList(head))).toEqual([42]);\n });\n\n test('hidden: longer chain', () =\u003e {\n const head = createLinkedList([9, 8, 7, 6, 5, 4]);\n expect(linkedListToArray(reverseList(head))).toEqual([4, 5, 6, 7, 8, 9]);\n });\n});\n";
@@ -17490,12 +18308,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-reverse-linked-list-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-reverse-linked-list-3");
@@ -17565,12 +18385,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/kth-largest-element-in-an-array/"&gt;LeetCode 热题 100 · 数组中的第K个最大元素&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-kth-largest-element-in-an-array-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17578,7 +18397,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-kth-largest-element-in-an-array-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function findKthLargest(nums, k) {\n // TODO\n}\n";
  const tests = "import { findKthLargest } from './script';\n\ndescribe('findKthLargest', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof findKthLargest).toBe('function');\n });\n});\n";
@@ -17617,12 +18455,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-kth-largest-element-in-an-array-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-kth-largest-element-in-an-array-3");
@@ -17651,12 +18491,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/invert-binary-tree/"&gt;LeetCode 热题 100 · 翻转二叉树&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-invert-binary-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17664,7 +18503,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-invert-binary-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function invertTree(root) {\n // TODO\n}\n";
  const tests = "import { invertTree } from './script';\n\ndescribe('invertTree', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof invertTree).toBe('function');\n });\n});\n";
@@ -17703,12 +18561,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-invert-binary-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-invert-binary-tree-3");
@@ -17738,12 +18598,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/kth-smallest-element-in-a-bst/"&gt;LeetCode 热题 100 · 二叉搜索树中第 K 小的元素&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-kth-smallest-element-in-a-bst-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17751,7 +18610,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-kth-smallest-element-in-a-bst-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function kthSmallest(root, k) {\n // TODO\n}\n";
  const tests = "import { kthSmallest } from './script';\n\ndescribe('kthSmallest', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof kthSmallest).toBe('function');\n });\n});\n";
@@ -17790,12 +18668,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-kth-smallest-element-in-a-bst-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-kth-smallest-element-in-a-bst-3");
@@ -17822,12 +18702,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/palindrome-linked-list/"&gt;LeetCode 热题 100 · 回文链表&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-palindrome-linked-list-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -17835,7 +18714,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-palindrome-linked-list-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function isPalindrome(head) {\n // TODO\n}\n";
  const tests = "import { isPalindrome } from './script';\n\ndescribe('isPalindrome', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof isPalindrome).toBe('function');\n });\n});\n";
@@ -17874,12 +18772,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-palindrome-linked-list-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-palindrome-linked-list-3");
@@ -18003,12 +18903,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/perfect-squares/"&gt;LeetCode 热题 100 · 完全平方数&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-perfect-squares-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18016,7 +18915,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-perfect-squares-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function numSquares(n) {\n // TODO\n}\n";
  const tests = "import { numSquares } from './script';\n\ndescribe('numSquares', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof numSquares).toBe('function');\n });\n});\n";
@@ -18055,12 +18973,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-perfect-squares-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-perfect-squares-3");
@@ -18088,12 +19008,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/move-zeroes/"&gt;LeetCode 热题 100 · 移动零&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-move-zeroes-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18101,7 +19020,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-move-zeroes-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function moveZeroes(nums) {\n // TODO\n}\n";
  const tests = "import { moveZeroes } from './script';\n\ndescribe('moveZeroes', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof moveZeroes).toBe('function');\n });\n});\n";
@@ -18140,12 +19078,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-move-zeroes-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-move-zeroes-3");
@@ -18237,12 +19177,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/longest-increasing-subsequence/"&gt;LeetCode 热题 100 · 最长递增子序列&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-longest-increasing-subsequence-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18250,7 +19189,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-longest-increasing-subsequence-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function lengthOfLIS(nums) {\n // TODO\n}\n";
  const tests = "import { lengthOfLIS } from './script';\n\ndescribe('lengthOfLIS', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof lengthOfLIS).toBe('function');\n });\n});\n";
@@ -18289,12 +19247,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-longest-increasing-subsequence-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-longest-increasing-subsequence-3");
@@ -18404,12 +19364,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/partition-equal-subset-sum/"&gt;LeetCode 热题 100 · 分割等和子集&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-partition-equal-subset-sum-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18417,7 +19376,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-partition-equal-subset-sum-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function canPartition(nums) {\n // TODO\n}\n";
  const tests = "import { canPartition } from './script';\n\ndescribe('canPartition', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof canPartition).toBe('function');\n });\n});\n";
@@ -18456,12 +19434,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-partition-equal-subset-sum-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-partition-equal-subset-sum-3");
@@ -18490,12 +19470,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/path-sum-iii/"&gt;LeetCode 热题 100 · 路径总和 III&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-path-sum-iii-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18503,7 +19482,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-path-sum-iii-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function pathSum(root, targetSum) {\n // TODO\n}\n";
  const tests = "import { pathSum } from './script';\n\ndescribe('pathSum', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof pathSum).toBe('function');\n });\n});\n";
@@ -18542,12 +19540,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-path-sum-iii-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-path-sum-iii-3");
@@ -18592,12 +19592,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/diameter-of-binary-tree/"&gt;LeetCode 热题 100 · 二叉树的直径&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-diameter-of-binary-tree-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18605,7 +19604,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-diameter-of-binary-tree-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function diameterOfBinaryTree(root) {\n // TODO\n}\n";
  const tests = "import { diameterOfBinaryTree } from './script';\n\ndescribe('diameterOfBinaryTree', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof diameterOfBinaryTree).toBe('function');\n });\n});\n";
@@ -18644,12 +19662,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-diameter-of-binary-tree-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-diameter-of-binary-tree-3");
@@ -18677,12 +19697,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/subarray-sum-equals-k/"&gt;LeetCode 热题 100 · 和为 K 的子数组&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-subarray-sum-equals-k-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18690,7 +19709,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-subarray-sum-equals-k-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function subarraySum(nums, k) {\n // TODO\n}\n";
  const tests = "import { subarraySum } from './script';\n\ndescribe('subarraySum', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof subarraySum).toBe('function');\n });\n});\n";
@@ -18729,12 +19767,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-subarray-sum-equals-k-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-subarray-sum-equals-k-3");
@@ -18763,12 +19803,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/daily-temperatures/"&gt;LeetCode 热题 100 · 每日温度&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-daily-temperatures-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18776,7 +19815,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-daily-temperatures-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function dailyTemperatures(temperatures) {\n // TODO\n}\n";
  const tests = "import { dailyTemperatures } from './script';\n\ndescribe('dailyTemperatures', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof dailyTemperatures).toBe('function');\n });\n});\n";
@@ -18815,12 +19873,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-daily-temperatures-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-daily-temperatures-3");
@@ -18851,12 +19911,11 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
 &lt;blockquote&gt;
 &lt;p&gt;来源：&lt;a href="https://leetcode.cn/problems/partition-labels/"&gt;LeetCode 热题 100 · 划分字母区间&lt;/a&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;
-
-&lt;div
+&lt;link rel="stylesheet" href="https://misakaJimmy.github.io/leetcode/leetcode.css"&gt;&lt;div
  id="leetcode-partition-labels-3"
  class="livecodes-embed leetcode-embed"
- style="width:100%;min-height:560px;height:560px;margin:1rem 0;"
+ data-height="560px"
+ style="--leetcode-embed-height:560px"
 &gt;&lt;/div&gt;
 
 &lt;script type="module"&gt;
@@ -18864,7 +19923,26 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  const appUrl = new URL("/livecodes/", window.location.href).href;
  const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+ const embed = document.getElementById("leetcode-partition-labels-3");
+ 
+ const preferredHeight = "560px";
+ const preferredPx = Number.parseInt(String(preferredHeight), 10) || 560;
+ 
+ const resolveEmbedHeight = () =&gt; {
+ if (window.matchMedia("(min-width: 42rem)").matches) return preferredHeight;
+ const vh = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+ return `${Math.min(Math.round(vh * 0.7), preferredPx)}px`;
+ };
+ const applyEmbedHeight = () =&gt; {
+ if (!embed) return;
+ const next = resolveEmbedHeight();
+ embed.dataset.height = next;
+ embed.style.height = next;
+ embed.style.setProperty("--leetcode-embed-height", next);
+ };
+ applyEmbedHeight();
  const { createPlayground } = await import(sdkUrl);
+ applyEmbedHeight();
 
  const starter = "export function partitionLabels(s) {\n // TODO\n}\n";
  const tests = "import { partitionLabels } from './script';\n\ndescribe('partitionLabels', () =\u003e {\n test('exports a function', () =\u003e {\n expect(typeof partitionLabels).toBe('function');\n });\n});\n";
@@ -18903,12 +19981,14 @@ style="width:100%; height:700px; border:0; border-radius: 4px; overflow:hidden;"
  };
 
  try {
+ applyEmbedHeight();
  await createPlayground("#leetcode-partition-labels-3", {
  appUrl,
  loading: "click",
  template: "jest",
  config,
  });
+ applyEmbedHeight();
  } catch (err) {
  console.error("[leetcode] failed to create playground", err);
  const el = document.getElementById("leetcode-partition-labels-3");
