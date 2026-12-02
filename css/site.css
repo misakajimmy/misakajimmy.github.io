@@ -277,6 +277,65 @@ ul.docs-index-tree a:hover {
   bottom: 0.9em;
 }
 
+/* Compact gravitational lens — disc + orbiting particle layer. */
+html.cursor-blackhole-active,
+html.cursor-blackhole-active * {
+  cursor: none !important;
+}
+
+#cursor-blackhole-disc {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none !important;
+  /* Above page-loader (2147483001) so the cursor BH shows during loading. */
+  z-index: 2147483002;
+  opacity: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+
+#cursor-blackhole-disc.is-on {
+  opacity: 0.92;
+}
+
+/* Beat theme `canvas { max-width/height: 450px !important }`. */
+#cursor-blackhole-fx {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  z-index: 2147483002 !important;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#cursor-blackhole-fx.is-on {
+  opacity: 1;
+}
+
+/* Stay visible while the rest of the page is hidden under the loader. */
+html.is-page-loading #cursor-blackhole-disc,
+html.is-page-revealing #cursor-blackhole-disc,
+html.is-page-loading #cursor-blackhole-fx,
+html.is-page-revealing #cursor-blackhole-fx {
+  visibility: visible !important;
+}
+
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  #cursor-blackhole-disc,
+  #cursor-blackhole-fx {
+    display: none !important;
+  }
+}
+
 /* Page transition loader — must sit above theme .nav_header (z-index: 999999) */
 .page-loader {
   position: fixed;
@@ -329,12 +388,14 @@ html.is-page-revealing .page-loader.is-visible {
   display: none !important;
 }
 
-html.is-page-loading body > :not(.page-loader) {
+html.is-page-loading body > :not(.page-loader):not(#cursor-blackhole-disc):not(#cursor-blackhole-fx) {
   visibility: hidden !important;
 }
 
 html.is-page-loading .page-loader,
-html.is-page-loading .page-loader * {
+html.is-page-loading .page-loader *,
+html.is-page-loading #cursor-blackhole-disc,
+html.is-page-loading #cursor-blackhole-fx {
   visibility: visible !important;
 }
 
