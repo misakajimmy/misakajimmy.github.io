@@ -1,10 +1,78 @@
 (() => {
   // Cursor black hole: thin-lens page warp + Interstellar-style accretion dust.
   if (window.__cursorBlackholeBooted) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = window.matchMedia("(pointer: fine)").matches;
-  if (reduced || !fine) return;
   window.__cursorBlackholeBooted = true;
+
+  const STORAGE_KEY = "blog:cursor-blackhole";
+  // Mobile / touch / reduced-motion: force the effect off (site breakpoint is 42rem).
+  const mobileMq = window.matchMedia("(max-width: 41.98rem)");
+  const coarseMq = window.matchMedia("(pointer: coarse)");
+  const noHoverMq = window.matchMedia("(hover: none)");
+  const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function isMobileOff() {
+    return (
+      mobileMq.matches ||
+      coarseMq.matches ||
+      noHoverMq.matches ||
+      reducedMq.matches
+    );
+  }
+
+  function readPref() {
+    try {
+      const v = localStorage.getItem(STORAGE_KEY);
+      if (v === null) return true;
+      return v === "1" || v === "true";
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function writePref(on) {
+    try {
+      localStorage.setItem(STORAGE_KEY, on ? "1" : "0");
+    } catch (e) {}
+  }
+
+  let userEnabled = readPref();
+
+  function syncToggleUi() {
+    document.querySelectorAll("#bh-mode").forEach((el) => {
+      el.checked = userEnabled;
+    });
+    document.documentElement.classList.toggle("bh-mode-off", !userEnabled);
+    document.documentElement.classList.toggle("bh-mobile-off", isMobileOff());
+  }
+
+  document.addEventListener("change", (e) => {
+    const t = e.target;
+    if (!t || t.id !== "bh-mode") return;
+    // Ignore toggle while mobile suppression is active.
+    if (isMobileOff()) {
+      syncToggleUi();
+      return;
+    }
+    userEnabled = !!t.checked;
+    writePref(userEnabled);
+    syncToggleUi();
+    window.dispatchEvent(
+      new CustomEvent("blog:blackhole-toggle", { detail: { enabled: userEnabled } })
+    );
+  });
+
+  document.addEventListener("blog:navigated", () => {
+    syncToggleUi();
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncToggleUi);
+  } else {
+    syncToggleUi();
+  }
+
+  // Phones / small viewports: no effect, no toggle interaction.
+  if (isMobileOff()) return;
 
   const FOLLOW = 0.3;
   const MAP = 280;
@@ -171,12 +239,25 @@
     fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function isLightTheme() {
+    const mode = getComputedStyle(document.documentElement)
+      .getPropertyValue("--color-mode")
+      .replace(/["']/g, "")
+      .trim();
+    return mode !== "dark";
+  }
+
   function syncDisc() {
     const r = HORIZON;
-    disc.style.background = "#050505";
+    const light = isLightTheme();
+    disc.style.background = light ? "#f7f8fb" : "#050505";
+    disc.style.boxShadow = light
+      ? "0 0 0 1px rgba(40, 70, 120, 0.12), 0 0 14px 4px rgba(170, 200, 255, 0.45)"
+      : "0 0 0 1px rgba(255, 255, 255, 0.1)";
     disc.style.width = `${r * 2}px`;
     disc.style.height = `${r * 2}px`;
     disc.style.transform = `translate(${hole.x - r}px, ${hole.y - r}px)`;
+    document.documentElement.classList.toggle("cursor-whitehole", light && enabled);
   }
 
   function setWarpTarget(target) {
@@ -204,8 +285,10 @@
       disc.classList.remove("is-on");
       fx.classList.remove("is-on");
       fxCtx.clearRect(0, 0, vw, vh);
+      document.documentElement.classList.remove("cursor-whitehole");
     }
     enabled = want;
+    if (want) syncDisc();
   }
 
   function placeKernel(target) {
@@ -220,11 +303,26 @@
     fxCtx.clearRect(0, 0, vw, vh);
     if (!enabled) return;
 
+    const light = isLightTheme();
     fxCtx.save();
     fxCtx.translate(hole.x, hole.y);
 
+    // Soft emission halo for the white-hole core.
+    if (light) {
+      const glow = fxCtx.createRadialGradient(0, 0, HORIZON * 0.2, 0, 0, DISK_OUT * 0.85);
+      glow.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+      glow.addColorStop(0.35, "rgba(190, 215, 255, 0.22)");
+      glow.addColorStop(1, "rgba(190, 215, 255, 0)");
+      fxCtx.beginPath();
+      fxCtx.fillStyle = glow;
+      fxCtx.arc(0, 0, DISK_OUT * 0.85, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+
     fxCtx.beginPath();
-    fxCtx.strokeStyle = "rgba(255, 244, 220, 0.55)";
+    fxCtx.strokeStyle = light
+      ? "rgba(140, 180, 255, 0.55)"
+      : "rgba(255, 244, 220, 0.55)";
     fxCtx.lineWidth = 1.1;
     fxCtx.arc(0, 0, PHOTON, 0, Math.PI * 2);
     fxCtx.stroke();
@@ -240,16 +338,17 @@
 
       const near = 1 - (p.radius - PHOTON) / Math.max(1e-6, DISK_OUT - PHOTON);
       const alpha = (0.22 + near * 0.55) * hit.facing * p.bright;
-      const c = 220 + near * 35;
+      // Dark: warm Interstellar dust. Light: cool blue-white emission.
+      const c = light ? 200 + near * 40 : 220 + near * 35;
       drawn.push({
         x: hit.x,
         y: hit.y,
         depth: hit.depth,
-        alpha,
+        alpha: light ? alpha * 0.9 : alpha,
         size: p.size * (0.75 + near * 0.5),
-        r: c,
-        g: c * 0.94,
-        b: c * 0.82,
+        r: light ? c * 0.78 : c,
+        g: light ? c * 0.88 : c * 0.94,
+        b: light ? c : c * 0.82,
       });
     }
 
@@ -265,12 +364,12 @@
     fxCtx.restore();
 
     fxCtx.beginPath();
-    fxCtx.strokeStyle = "rgba(255,255,255,0.2)";
+    fxCtx.strokeStyle = light ? "rgba(70, 110, 180, 0.22)" : "rgba(255,255,255,0.2)";
     fxCtx.lineWidth = 1;
     fxCtx.arc(hole.x, hole.y, HORIZON + 2, 0, Math.PI * 2);
     fxCtx.stroke();
     fxCtx.beginPath();
-    fxCtx.fillStyle = "rgba(255,255,255,0.14)";
+    fxCtx.fillStyle = light ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.14)";
     fxCtx.arc(hole.x, hole.y, 2, 0, Math.PI * 2);
     fxCtx.fill();
   }
@@ -288,7 +387,7 @@
     hole.x += (cursor.x - hole.x) * FOLLOW;
     hole.y += (cursor.y - hole.y) * FOLLOW;
 
-    const active = pointerInside;
+    const active = userEnabled && !isMobileOff() && pointerInside;
     setLensEnabled(active, loading);
     if (active) {
       placeKernel(loading ? loaderEl() || root : root);
@@ -296,9 +395,10 @@
     }
 
     if (
-      Math.abs(cursor.x - hole.x) > 0.3 ||
-      Math.abs(cursor.y - hole.y) > 0.3 ||
-      pointerInside
+      userEnabled &&
+      (Math.abs(cursor.x - hole.x) > 0.3 ||
+        Math.abs(cursor.y - hole.y) > 0.3 ||
+        pointerInside)
     ) {
       raf = requestAnimationFrame(frame);
     } else {
@@ -307,7 +407,28 @@
   }
 
   function kick() {
+    if (!userEnabled || isMobileOff()) {
+      setLensEnabled(false, false);
+      return;
+    }
     if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function onViewportGateChange() {
+    syncToggleUi();
+    if (isMobileOff()) {
+      setLensEnabled(false, false);
+      return;
+    }
+    if (userEnabled) kick();
+  }
+
+  for (const mq of [mobileMq, coarseMq, noHoverMq, reducedMq]) {
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onViewportGateChange);
+    } else if (typeof mq.addListener === "function") {
+      mq.addListener(onViewportGateChange);
+    }
   }
 
   resizeFx();
@@ -315,6 +436,7 @@
   window.addEventListener(
     "pointermove",
     (e) => {
+      if (!userEnabled) return;
       pointerInside = true;
       cursor.x = e.clientX;
       cursor.y = e.clientY;
@@ -334,7 +456,7 @@
   window.addEventListener(
     "scroll",
     () => {
-      if (pointerInside) kick();
+      if (pointerInside && userEnabled) kick();
     },
     { passive: true }
   );
@@ -345,6 +467,34 @@
       root.style.filter = "";
       root = next;
     }
-    kick();
+    if (userEnabled) kick();
   });
+  window.addEventListener("blog:blackhole-toggle", () => {
+    if (userEnabled) kick();
+    else setLensEnabled(false, false);
+  });
+
+  // Theme toggle flips data-mode; refresh palette (black hole ↔ white hole).
+  const themeObserver = new MutationObserver(() => {
+    if (enabled) {
+      syncDisc();
+      kick();
+    }
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-mode", "data-systemmode", "style", "class"],
+  });
+  const colorSchemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSchemeChange = () => {
+    if (enabled) {
+      syncDisc();
+      kick();
+    }
+  };
+  if (typeof colorSchemeMq.addEventListener === "function") {
+    colorSchemeMq.addEventListener("change", onSchemeChange);
+  } else if (typeof colorSchemeMq.addListener === "function") {
+    colorSchemeMq.addListener(onSchemeChange);
+  }
 })();

@@ -283,6 +283,104 @@ html.cursor-blackhole-active * {
   cursor: none !important;
 }
 
+/* Keep interactive chrome clickable with a normal cursor. */
+html.cursor-blackhole-active a,
+html.cursor-blackhole-active button,
+html.cursor-blackhole-active input,
+html.cursor-blackhole-active label,
+html.cursor-blackhole-active textarea,
+html.cursor-blackhole-active select,
+html.cursor-blackhole-active .color_mode,
+html.cursor-blackhole-active .bh_mode,
+html.cursor-blackhole-active .nav_toggle {
+  cursor: pointer !important;
+}
+
+/* Theme + black-hole controls on one horizontal row. */
+.mode_controls {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 1rem;
+}
+
+.mode_controls .color_mode {
+  margin-left: 0;
+}
+
+/* Black-hole icon button — same rounded accent frame as theme toggle. */
+.bh_mode {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  /* Match .color_choice so the frame reads the same grey. */
+  filter: contrast(0.8);
+}
+
+.bh_choice {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.bh_mode_icon {
+  display: grid;
+  place-items: center;
+  width: 0.78rem;
+  height: 0.78rem;
+  color: var(--text);
+  opacity: 0.42;
+  transition: opacity 160ms ease, color 160ms ease, transform 160ms ease;
+  pointer-events: none;
+}
+
+.bh_mode_icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bh_choice:checked + .bh_mode_icon,
+.bh_mode:hover .bh_mode_icon {
+  opacity: 1;
+}
+
+.bh_choice:checked + .bh_mode_icon {
+  color: var(--text);
+}
+
+.bh_choice:focus-visible + .bh_mode_icon {
+  outline: 2px solid var(--theme, #30d158);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Pref restored in <head> before the deferred script unchecks the input. */
+html.bh-mode-off .bh_choice:checked + .bh_mode_icon {
+  opacity: 0.42;
+}
+
+@media screen and (max-width: 42rem), (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  .bh_mode {
+    display: none !important;
+  }
+}
+
+html.bh-mobile-off .bh_mode {
+  display: none !important;
+}
+
 #cursor-blackhole-disc {
   position: fixed;
   top: 0;
@@ -299,6 +397,10 @@ html.cursor-blackhole-active * {
 
 #cursor-blackhole-disc.is-on {
   opacity: 0.92;
+}
+
+html.cursor-whitehole #cursor-blackhole-disc.is-on {
+  opacity: 0.98;
 }
 
 /* Beat theme `canvas { max-width/height: 450px !important }`. */
@@ -329,11 +431,21 @@ html.is-page-revealing #cursor-blackhole-fx {
   visibility: visible !important;
 }
 
-@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+@media screen and (max-width: 42rem), (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
   #cursor-blackhole-disc,
   #cursor-blackhole-fx {
     display: none !important;
   }
+}
+
+html.bh-mobile-off #cursor-blackhole-disc,
+html.bh-mobile-off #cursor-blackhole-fx {
+  display: none !important;
+}
+
+html.bh-mobile-off,
+html.bh-mobile-off * {
+  cursor: auto !important;
 }
 
 /* Page transition loader — must sit above theme .nav_header (z-index: 999999) */
