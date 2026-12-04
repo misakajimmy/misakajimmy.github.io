@@ -72,7 +72,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-sort-colors-1");
   
   const preferredHeight = "560px";
@@ -95,7 +95,7 @@
   applyEmbedHeight();
 
   const starter = "export function sortColors(nums) {\n  // TODO\n}\n";
-  const tests = "import { sortColors } from './script';\n\ndescribe('sortColors', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof sortColors).toBe('function');\n  });\n});\n";
+  const tests = "import { sortColors } from './script';\nimport { runMutateCase } from 'leetcode-helpers';\n\ndescribe('sortColors', () =\u003e {\n  const cases = [{\"args\": [[2, 0, 2, 1, 1, 0]], \"expected\": [0, 0, 1, 1, 2, 2]}, {\"args\": [[2, 0, 1]], \"expected\": [0, 1, 2]}, {\"args\": [[0]], \"expected\": [0]}, {\"args\": [[1, 1, 1, 1, 1]], \"expected\": [1, 1, 1, 1, 1]}, {\"args\": [[]], \"expected\": []}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runMutateCase(label, sortColors, c.args, c.expected, 0);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -124,6 +124,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

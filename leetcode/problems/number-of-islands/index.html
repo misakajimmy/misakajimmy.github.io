@@ -53,7 +53,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-number-of-islands-1");
   
   const preferredHeight = "560px";
@@ -76,7 +76,7 @@
   applyEmbedHeight();
 
   const starter = "export function numIslands(grid) {\n  // TODO\n}\n";
-  const tests = "import { numIslands } from './script';\n\ndescribe('numIslands', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof numIslands).toBe('function');\n  });\n});\n";
+  const tests = "import { numIslands } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('numIslands', () =\u003e {\n  const cases = [{\"args\": [\"grid:[\\\"11110\\\",\\\"11010\\\",\\\"11000\\\",\\\"00000\\\"]\"], \"expected\": 1}, {\"args\": [\"grid:[\\\"11000\\\",\\\"11000\\\",\\\"00100\\\",\\\"00011\\\"]\"], \"expected\": 3}, {\"args\": [\"grid:[\\\"1\\\"]\"], \"expected\": 1}, {\"args\": [\"grid:[\\\"0\\\"]\"], \"expected\": 0}, {\"args\": [\"grid:[]\"], \"expected\": 0}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, numIslands, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -105,6 +105,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

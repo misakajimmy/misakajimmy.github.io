@@ -42,7 +42,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-best-time-to-buy-and-sell-stock-1");
   
   const preferredHeight = "560px";
@@ -65,7 +65,7 @@
   applyEmbedHeight();
 
   const starter = "export function maxProfit(prices) {\n  // TODO\n}\n";
-  const tests = "import { maxProfit } from './script';\n\ndescribe('maxProfit', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof maxProfit).toBe('function');\n  });\n});\n";
+  const tests = "import { maxProfit } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('maxProfit', () =\u003e {\n  const cases = [{\"args\": [[7, 1, 5, 3, 6, 4]], \"expected\": 5}, {\"args\": [[7, 6, 4, 3, 1]], \"expected\": 0}, {\"args\": [[2]], \"expected\": 0}, {\"args\": [[1, 2, 3, 4]], \"expected\": 3}, {\"args\": [[2, 2, 2, 2, 2]], \"expected\": 0}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, maxProfit, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -94,6 +94,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

@@ -38,7 +38,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-reverse-linked-list-1");
   
   const preferredHeight = "560px";
@@ -61,7 +61,7 @@
   applyEmbedHeight();
 
   const starter = "export function reverseList(head) {\n  // TODO\n}\n";
-  const tests = "import { reverseList } from './script';\nimport { createLinkedList, linkedListToArray } from 'leetcode-helpers';\n\ndescribe('reverseList', () =\u003e {\n  test('example 1', () =\u003e {\n    const head = createLinkedList([1, 2, 3, 4, 5]);\n    expect(linkedListToArray(reverseList(head))).toEqual([5, 4, 3, 2, 1]);\n  });\n\n  test('example 2', () =\u003e {\n    const head = createLinkedList([1, 2]);\n    expect(linkedListToArray(reverseList(head))).toEqual([2, 1]);\n  });\n\n  test('empty list', () =\u003e {\n    expect(reverseList(null)).toBeNull();\n  });\n\n  test('hidden: single node', () =\u003e {\n    const head = createLinkedList([42]);\n    expect(linkedListToArray(reverseList(head))).toEqual([42]);\n  });\n\n  test('hidden: longer chain', () =\u003e {\n    const head = createLinkedList([9, 8, 7, 6, 5, 4]);\n    expect(linkedListToArray(reverseList(head))).toEqual([4, 5, 6, 7, 8, 9]);\n  });\n});\n";
+  const tests = "import { reverseList } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('reverseList', () =\u003e {\n  const cases = [{\"args\": [\"list:[1,2,3,4,5]\"], \"expected\": \"list:[5,4,3,2,1]\"}, {\"args\": [\"list:[1,2]\"], \"expected\": \"list:[2,1]\"}, {\"args\": [\"list:[]\"], \"expected\": \"list:[]\"}, {\"args\": [\"list:[1]\"], \"expected\": \"list:[1]\"}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, reverseList, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -90,6 +90,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

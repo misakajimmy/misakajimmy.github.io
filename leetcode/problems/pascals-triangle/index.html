@@ -37,7 +37,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-pascals-triangle-1");
   
   const preferredHeight = "560px";
@@ -60,7 +60,7 @@
   applyEmbedHeight();
 
   const starter = "export function generate(numRows) {\n  // TODO\n}\n";
-  const tests = "import { generate } from './script';\n\ndescribe('generate', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof generate).toBe('function');\n  });\n});\n";
+  const tests = "import { generate } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('generate', () =\u003e {\n  const cases = [{\"args\": [5], \"expected\": [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]]}, {\"args\": [1], \"expected\": [[1]]}, {\"args\": [3], \"expected\": [[1], [1, 1], [1, 2, 1]]}, {\"args\": [2], \"expected\": [[1], [1, 1]]}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, generate, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -89,6 +89,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

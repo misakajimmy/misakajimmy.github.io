@@ -41,7 +41,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-validate-binary-search-tree-1");
   
   const preferredHeight = "560px";
@@ -64,7 +64,7 @@
   applyEmbedHeight();
 
   const starter = "export function isValidBST(root) {\n  // TODO\n}\n";
-  const tests = "import { isValidBST } from './script';\n\ndescribe('isValidBST', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof isValidBST).toBe('function');\n  });\n});\n";
+  const tests = "import { isValidBST } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('isValidBST', () =\u003e {\n  const cases = [{\"args\": [\"tree:[2,1,3]\"], \"expected\": true}, {\"args\": [\"tree:[5,1,4,null,null,3,6]\"], \"expected\": false}, {\"args\": [\"tree:[1]\"], \"expected\": true}, {\"args\": [\"tree:[2,2,2]\"], \"expected\": false}, {\"args\": [\"tree:[-2147483648,0,2147483647]\"], \"expected\": false}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, isValidBST, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -93,6 +93,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

@@ -50,7 +50,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-linked-list-cycle-ii-1");
   
   const preferredHeight = "560px";
@@ -73,7 +73,7 @@
   applyEmbedHeight();
 
   const starter = "export function detectCycle(head) {\n  // TODO\n}\n";
-  const tests = "import { detectCycle } from './script';\n\ndescribe('detectCycle', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof detectCycle).toBe('function');\n  });\n});\n";
+  const tests = "import { detectCycle } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('detectCycle', () =\u003e {\n  const cases = [{\"args\": [\"cycleList:[[3,2,0,-4],1]\"], \"expected\": 2}, {\"args\": [\"cycleList:[[1,2],0]\"], \"expected\": 1}, {\"args\": [\"cycleList:[[1],-1]\"], \"expected\": -1}, {\"args\": [\"cycleList:[[5,3,8,1,9],2]\"], \"expected\": 8}, {\"args\": [\"cycleList:[[7],0]\"], \"expected\": 7}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, detectCycle, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -102,6 +102,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

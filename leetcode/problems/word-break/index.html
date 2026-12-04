@@ -46,7 +46,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-word-break-1");
   
   const preferredHeight = "560px";
@@ -69,7 +69,7 @@
   applyEmbedHeight();
 
   const starter = "export function wordBreak(s, wordDict) {\n  // TODO\n}\n";
-  const tests = "import { wordBreak } from './script';\n\ndescribe('wordBreak', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof wordBreak).toBe('function');\n  });\n});\n";
+  const tests = "import { wordBreak } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('wordBreak', () =\u003e {\n  const cases = [{\"args\": [\"leetcode\", [\"leet\", \"code\"]], \"expected\": true}, {\"args\": [\"applepenapple\", [\"apple\", \"pen\"]], \"expected\": true}, {\"args\": [\"catsandog\", [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]], \"expected\": false}, {\"args\": [\"a\", [\"b\"]], \"expected\": false}, {\"args\": [\"aaaaaaa\", [\"aaaa\", \"aaa\"]], \"expected\": true}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, wordBreak, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -98,6 +98,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

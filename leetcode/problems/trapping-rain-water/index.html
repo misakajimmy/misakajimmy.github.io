@@ -34,7 +34,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-trapping-rain-water-1");
   
   const preferredHeight = "560px";
@@ -57,7 +57,7 @@
   applyEmbedHeight();
 
   const starter = "export function trap(height) {\n  // TODO\n}\n";
-  const tests = "import { trap } from './script';\n\ndescribe('trap', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof trap).toBe('function');\n  });\n});\n";
+  const tests = "import { trap } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('trap', () =\u003e {\n  const cases = [{\"args\": [[0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]], \"expected\": 6}, {\"args\": [[4, 2, 0, 3, 2, 5]], \"expected\": 9}, {\"args\": [[]], \"expected\": 0}, {\"args\": [[3, 3, 3]], \"expected\": 0}, {\"args\": [[2, 1, 0, 2]], \"expected\": 3}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, trap, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -86,6 +86,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

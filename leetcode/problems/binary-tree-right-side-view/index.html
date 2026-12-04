@@ -73,7 +73,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-binary-tree-right-side-view-1");
   
   const preferredHeight = "560px";
@@ -96,7 +96,7 @@
   applyEmbedHeight();
 
   const starter = "export function rightSideView(root) {\n  // TODO\n}\n";
-  const tests = "import { rightSideView } from './script';\n\ndescribe('rightSideView', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof rightSideView).toBe('function');\n  });\n});\n";
+  const tests = "import { rightSideView } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('rightSideView', () =\u003e {\n  const cases = [{\"args\": [\"tree:[1,2,3,null,5,null,4]\"], \"expected\": [1, 3, 4]}, {\"args\": [\"tree:[1,2,3]\"], \"expected\": [1, 3]}, {\"args\": [\"tree:[]\"], \"expected\": []}, {\"args\": [\"tree:[1,null,3]\"], \"expected\": [1, 3]}, {\"args\": [\"tree:[1,2,3,4]\"], \"expected\": [1, 3, 4]}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, rightSideView, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -125,6 +125,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

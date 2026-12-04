@@ -51,7 +51,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-lru-cache-1");
   
   const preferredHeight = "560px";
@@ -74,7 +74,7 @@
   applyEmbedHeight();
 
   const starter = "export class LRUCache {\n  constructor(capacity) {\n    // TODO\n  }\n  get(key) {\n    // TODO\n  }\n  put(key, value) {\n    // TODO\n  }\n}\n\n";
-  const tests = "import { LRUCache } from './script';\n\ndescribe('LRUCache', () =\u003e {\n  test('exports a class', () =\u003e {\n    expect(typeof LRUCache).toBe('function');\n  });\n});\n";
+  const tests = "import { LRUCache } from './script';\nimport { runOpsCase } from 'leetcode-helpers';\n\ndescribe('LRUCache', () =\u003e {\n  const cases = [{\"ops\": [\"LRUCache\", \"put\", \"put\", \"get\", \"put\", \"get\", \"put\", \"get\", \"get\", \"get\"], \"args\": [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]], \"expected\": [null, null, null, 1, null, -1, null, -1, 3, 4]}, {\"ops\": [\"LRUCache\", \"put\", \"get\", \"put\", \"get\", \"get\"], \"args\": [[1], [1, 1], [1], [2, 2], [1], [2]], \"expected\": [null, null, 1, null, -1, 2]}, {\"ops\": [\"LRUCache\", \"put\", \"put\", \"put\", \"get\", \"get\"], \"args\": [[2], [1, 1], [2, 2], [1, 3], [1], [2]], \"expected\": [null, null, null, null, 3, 2]}, {\"ops\": [\"LRUCache\", \"put\", \"put\", \"put\", \"put\", \"get\", \"get\", \"get\"], \"args\": [[3], [1, 1], [2, 2], [3, 3], [4, 4], [1], [2], [3]], \"expected\": [null, null, null, null, null, -1, 2, 3]}, {\"ops\": [\"LRUCache\", \"get\", \"get\"], \"args\": [[2], [1], [2]], \"expected\": [null, -1, -1]}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runOpsCase(label, LRUCache, 'LRUCache', c);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -103,6 +103,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

@@ -48,7 +48,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-min-stack-1");
   
   const preferredHeight = "560px";
@@ -71,7 +71,7 @@
   applyEmbedHeight();
 
   const starter = "export class MinStack {\n  constructor() {\n    // TODO\n  }\n  push(value) {\n    // TODO\n  }\n  pop() {\n    // TODO\n  }\n  top() {\n    // TODO\n  }\n  getMin() {\n    // TODO\n  }\n}\n\n";
-  const tests = "import { MinStack } from './script';\n\ndescribe('MinStack', () =\u003e {\n  test('exports a class', () =\u003e {\n    expect(typeof MinStack).toBe('function');\n  });\n});\n";
+  const tests = "import { MinStack } from './script';\nimport { runOpsCase } from 'leetcode-helpers';\n\ndescribe('MinStack', () =\u003e {\n  const cases = [{\"ops\": [\"MinStack\", \"push\", \"push\", \"push\", \"getMin\", \"pop\", \"top\", \"getMin\"], \"args\": [[], [-2], [0], [-3], [], [], [], []], \"expected\": [null, null, null, null, -3, null, 0, -2]}, {\"ops\": [\"MinStack\", \"push\", \"push\", \"getMin\", \"getMin\"], \"args\": [[], [5], [3], [], []], \"expected\": [null, null, null, 3, 3]}, {\"ops\": [\"MinStack\", \"push\", \"push\", \"top\", \"pop\", \"getMin\"], \"args\": [[], [1], [2], [], [], []], \"expected\": [null, null, null, 2, null, 1]}, {\"ops\": [\"MinStack\", \"push\", \"getMin\"], \"args\": [[], [0], []], \"expected\": [null, null, 0]}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runOpsCase(label, MinStack, 'MinStack', c);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -100,6 +100,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

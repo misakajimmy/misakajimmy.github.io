@@ -48,7 +48,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-merge-two-sorted-lists-1");
   
   const preferredHeight = "560px";
@@ -71,7 +71,7 @@
   applyEmbedHeight();
 
   const starter = "export function mergeTwoLists(list1, list2) {\n  // TODO\n}\n";
-  const tests = "import { mergeTwoLists } from './script';\n\ndescribe('mergeTwoLists', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof mergeTwoLists).toBe('function');\n  });\n});\n";
+  const tests = "import { mergeTwoLists } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('mergeTwoLists', () =\u003e {\n  const cases = [{\"args\": [\"list:[1,2,4]\", \"list:[1,3,4]\"], \"expected\": \"list:[1,1,2,3,4,4]\"}, {\"args\": [\"list:[]\", \"list:[]\"], \"expected\": \"list:[]\"}, {\"args\": [\"list:[]\", \"list:[0]\"], \"expected\": \"list:[0]\"}, {\"args\": [\"list:[1,2,3]\", \"list:[4,5]\"], \"expected\": \"list:[1,2,3,4,5]\"}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, mergeTwoLists, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -100,6 +100,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

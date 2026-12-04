@@ -37,7 +37,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-jump-game-1");
   
   const preferredHeight = "560px";
@@ -60,7 +60,7 @@
   applyEmbedHeight();
 
   const starter = "export function canJump(nums) {\n  // TODO\n}\n";
-  const tests = "import { canJump } from './script';\n\ndescribe('canJump', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof canJump).toBe('function');\n  });\n});\n";
+  const tests = "import { canJump } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('canJump', () =\u003e {\n  const cases = [{\"args\": [[2, 3, 1, 1, 4]], \"expected\": true}, {\"args\": [[3, 2, 1, 0, 4]], \"expected\": false}, {\"args\": [[0]], \"expected\": true}, {\"args\": [[0, 2, 3, 4]], \"expected\": false}, {\"args\": [[1, 1, 1, 1, 1]], \"expected\": true}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, canJump, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -89,6 +89,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

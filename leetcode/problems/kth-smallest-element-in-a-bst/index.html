@@ -37,7 +37,7 @@
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-kth-smallest-element-in-a-bst-1");
   
   const preferredHeight = "560px";
@@ -60,7 +60,7 @@
   applyEmbedHeight();
 
   const starter = "export function kthSmallest(root, k) {\n  // TODO\n}\n";
-  const tests = "import { kthSmallest } from './script';\n\ndescribe('kthSmallest', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof kthSmallest).toBe('function');\n  });\n});\n";
+  const tests = "import { kthSmallest } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('kthSmallest', () =\u003e {\n  const cases = [{\"args\": [\"tree:[3,1,4,null,2]\", 2], \"expected\": 2}, {\"args\": [\"tree:[5,3,6,2,4,null,null,1]\", 3], \"expected\": 3}, {\"args\": [\"tree:[1]\", 1], \"expected\": 1}, {\"args\": [\"tree:[1,null,2,null,3]\", 2], \"expected\": 2}, {\"args\": [\"tree:[3,1,4]\", 1], \"expected\": 1}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, kthSmallest, c.args, c.expected);\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -89,6 +89,7 @@
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",

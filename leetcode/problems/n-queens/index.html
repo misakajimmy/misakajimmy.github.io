@@ -42,7 +42,7 @@ n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，
   const sdkUrl = new URL("/js/livecodes.js", window.location.href).href;
   const appUrl = new URL("/livecodes/", window.location.href).href;
   const typesUrl = new URL("/leetcode/types.d.ts", window.location.href).href;
-  const helpersUrl = new URL("/leetcode/helpers.js", window.location.href).href;
+  const helpersUrl = new URL("/leetcode/helpers.js?v=2", window.location.href).href;
   const embed = document.getElementById("leetcode-n-queens-1");
   
   const preferredHeight = "560px";
@@ -65,7 +65,7 @@ n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，
   applyEmbedHeight();
 
   const starter = "export function solveNQueens(n) {\n  // TODO\n}\n";
-  const tests = "import { solveNQueens } from './script';\n\ndescribe('solveNQueens', () =\u003e {\n  test('exports a function', () =\u003e {\n    expect(typeof solveNQueens).toBe('function');\n  });\n});\n";
+  const tests = "import { solveNQueens } from './script';\nimport { runFunctionCase } from 'leetcode-helpers';\n\ndescribe('solveNQueens', () =\u003e {\n  const cases = [{\"args\": [1], \"expected\": [[\"Q\"]]}, {\"args\": [4], \"expected\": [[\".Q..\", \"...Q\", \"Q...\", \"..Q.\"], [\"..Q.\", \"Q...\", \"...Q\", \".Q..\"]]}, {\"args\": [2], \"expected\": []}, {\"args\": [3], \"expected\": []}];\n\n  cases.forEach((c, i) =\u003e {\n    const label = (i \u003c 3 ? `示例 ${i + 1}` : `隐藏 ${i + 1 - 3}`);\n    test(label, () =\u003e {\n      runFunctionCase(label, solveNQueens, c.args, c.expected, { unordered: true });\n    });\n  });\n});\n";
 
   const config = {
     editor: "monaco",
@@ -94,6 +94,7 @@ n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，
       },
     },
     tools: {
+      
       enabled: ["tests", "console"],
       active: "tests",
       status: "full",
